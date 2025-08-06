@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Boletear Persona</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+
+    header, main {
+      padding: 20px;
+    }
+
+    .add-btn {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 20px;
+    }
+
+    .add-btn button {
+      font-size: 20px;
+      padding: 10px 20px;
+      background-color: #28a745;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+
+    .form-section, .main-section {
+      display: none;
+      padding: 20px;
+    }
+
+    .form-section.active, .main-section.active {
+      display: block;
+    }
+
+    .form-group {
+      margin-bottom: 15px;
+    }
+
+    label {
+      display: inline-block;
+      width: 80px;
+    }
+
+    input[type="text"], input[type="number"] {
+      width: 200px;
+      padding: 5px;
+    }
+
+    input[type="file"] {
+      margin-bottom: 10px;
+    }
+
+    .guardar-btn {
+      background-color: #007bff;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      cursor: pointer;
+      float: right;
+      margin-top: 10px;
+    }
+
+    .persona-card {
+      border: 1px solid #ccc;
+      padding: 15px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .persona-card img {
+      width: 100px;
+      height: 100px;
+      object-fit: cover;
+      border-radius: 5px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Página principal -->
+  <main id="mainPage" class="main-section active">
+    <div class="add-btn">
+      <button onclick="mostrarFormulario()">+ Boletear Persona</button>
+    </div>
+    <div id="listaPersonas">
+      <!-- Aquí se agregan las personas -->
+    </div>
+  </main>
+
+  <!-- Formulario -->
+  <section id="formularioPage" class="form-section">
+    <h2>Boletear Persona</h2>
+    <div class="form-group">
+      <label>Imagen:</label>
+      <input type="file" id="imagenInput" accept="image/*">
+    </div>
+    <div class="form-group">
+      <label>Nombre:</label>
+      <input type="text" id="nombreInput">
+    </div>
+    <div class="form-group">
+      <label>Apellido:</label>
+      <input type="text" id="apellidoInput">
+    </div>
+    <div class="form-group">
+      <label>Edad:</label>
+      <input type="number" id="edadInput">
+    </div>
+    <div class="form-group">
+      <label>Curso:</label>
+      <input type="text" id="cursoInput">
+    </div>
+    <button class="guardar-btn" onclick="guardarPersona()">Guardar</button>
+  </section>
+
+  <script>
+    function mostrarFormulario() {
+      document.getElementById('mainPage').classList.remove('active');
+      document.getElementById('formularioPage').classList.add('active');
+    }
+
+    function guardarPersona() {
+      const nombre = document.getElementById('nombreInput').value;
+      const apellido = document.getElementById('apellidoInput').value;
+      const edad = document.getElementById('edadInput').value;
+      const curso = document.getElementById('cursoInput').value;
+      const imagenInput = document.getElementById('imagenInput');
+      
+      if (!nombre || !apellido || !edad || !curso || !imagenInput.files[0]) {
+        alert("Por favor, completa todos los campos e incluye una imagen.");
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        const imagenURL = e.target.result;
+
+        const personaHTML = `
+          <div class="persona-card">
+            <img src="${imagenURL}" alt="Foto">
+            <div>
+              <p><strong>Nombre:</strong> ${nombre}</p>
+              <p><strong>Apellido:</strong> ${apellido}</p>
+              <p><strong>Edad:</strong> ${edad}</p>
+              <p><strong>Curso:</strong> ${curso}</p>
+            </div>
+          </div>
+        `;
+
+        document.getElementById('listaPersonas').insertAdjacentHTML('beforeend', personaHTML);
+
+        // Limpiar formulario
+        document.getElementById('nombreInput').value = '';
+        document.getElementById('apellidoInput').value = '';
+        document.getElementById('edadInput').value = '';
+        document.getElementById('cursoInput').value = '';
+        document.getElementById('imagenInput').value = '';
+
+        // Volver a la página principal
+        document.getElementById('formularioPage').classList.remove('active');
+        document.getElementById('mainPage').classList.add('active');
+      }
+
+      reader.readAsDataURL(imagenInput.files[0]);
+    }
+  </script>
+
+</body>
+</html>
